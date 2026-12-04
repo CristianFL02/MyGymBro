@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AndroidLayouts">
+    <shared>
+      <config />
+    </shared>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d8326a1c-29f1-484f-bb55-7be82190837f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/androidApp/module.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/androidApp/module.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/androidApp/src/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/androidApp/src/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/androidApp/src/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/androidApp/src/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iosApp/module.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/iosApp/module.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs.versions.toml" beforeDir="false" afterPath="$PROJECT_DIR$/libs.versions.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/shared/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/composeResources/drawable/compose-multiplatform.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/module.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shared/module.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/App.kt" beforeDir="false" afterPath="$PROJECT_DIR$/shared/src/App.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/Greeting.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/Platform.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/data/repository/PlatformGreetingRepository.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/domain/repository/GreetingRepository.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/presentation/home/HomeScreen.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src@android/Platform.android.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src@ios/Platform.ios.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src@jvm/Platform.jvm.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src@wasmJs/Platform.wasmJs.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/test/PlatformTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/test@android/PlatformAndroidTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/test@ios/PlatformIosTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/test@jvm/PlatformJvmTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/test@wasmJs/PlatformWasmJsTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/CONFIGURACION-ACCESO.md" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/CONFIGURACION-ACCESO.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthDtos.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthDtos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/CorreoSmtp.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/CorreoSmtp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/GoogleIdentityVerifier.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/GoogleIdentityVerifier.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/GoogleTokenVerifier.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/GoogleTokenVerifier.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/SesionRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/SesionRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/configuracion/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/configuracion/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/entrenamiento/Rutina.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/entrenamiento/Rutina.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/usuario/Usuario.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/java/dam/com/tfg/mygymbro/mygymbro_api/usuario/Usuario.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthIntegrationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/AuthIntegrationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/GoogleTokenVerifierTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/java/dam/com/tfg/mygymbro/mygymbro_api/autenticacion/GoogleTokenVerifierTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/java/dam/com/tfg/mygymbro/mygymbro_api/entrenamiento/RutinaIntegrationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/java/dam/com/tfg/mygymbro/mygymbro_api/entrenamiento/RutinaIntegrationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/resources/application-test.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../backend/mygymbro-api/src/test/resources/application-test.properties" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\Cristian\.android\avd\Pixel_8.avd]" />
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Kotlin File" />
+        <option value="Kotlin Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="KmpPackageLockUpdaterState">{
+  &quot;jsModulesKotlinGradlePluginVersion&quot;: {},
+  &quot;wasmModulesKotlinGradlePluginVersion&quot;: {}
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MKIgwk9ElepBoJVZ5fCmI6e2o9" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Android App.androidApp.executor&quot;: &quot;Run&quot;,
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;Kotlin CLI.webApp.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin CLI.🔥desktopApp with Hot Reload.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;com.google.services.firebase.aqiPopupShown&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Frontend-prod&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;AndroidSdkUpdater&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Cristian\Desktop\MyGymBro\android\shared\src\presentation" />
+    </key>
+    <key name="CreateKotlinClassDialog.RecentsKey">
+      <recent name="com.example.mygymbroapp.data.auth" />
+    </key>
+    <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="com.example.mygymbroapp.presentation.home.auth" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Android App.androidApp">
+    <configuration name="🔥desktopApp with Hot Reload" type="Amper.Run" nameIsGenerated="true">
+      <option name="command" value="run" />
+      <EXTENSION ID="amper.run.common">
+        <option name="module" value="desktopApp" />
+      </EXTENSION>
+      <method v="2" />
+    </configuration>
+    <configuration name="webApp" type="Amper.Run" nameIsGenerated="true">
+      <option name="command" value="run" />
+      <EXTENSION ID="amper.run.common">
+        <option name="module" value="webApp" />
+      </EXTENSION>
+      <method v="2" />
+    </configuration>
+    <configuration name="androidApp" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
+      <module name="androidApp.main" />
+      <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
+      <option name="DEPLOY" value="true" />
+      <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+      <option name="DEPLOY_AS_INSTANT" value="false" />
+      <option name="ARTIFACT_NAME" value="" />
+      <option name="PM_INSTALL_OPTIONS" value="" />
+      <option name="ALL_USERS" value="false" />
+      <option name="ALWAYS_INSTALL_WITH_PM" value="false" />
+      <option name="ALLOW_ASSUME_VERIFIED" value="false" />
+      <option name="CLEAR_APP_STORAGE" value="false" />
+      <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
+      <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+      <option name="MODE" value="default_activity" />
+      <option name="RESTORE_ENABLED" value="false" />
+      <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+      <option name="DEBUGGER_TYPE" value="Auto" />
+      <Auto>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Auto>
+      <Hybrid>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Hybrid>
+      <Java>
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Java>
+      <Native>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Native>
+      <Profilers>
+        <option name="ADVANCED_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_CONFIGURATION_NAME" value="Java/Kotlin Method Trace" />
+        <option name="STARTUP_NATIVE_MEMORY_PROFILING_ENABLED" value="false" />
+        <option name="NATIVE_MEMORY_SAMPLE_RATE_BYTES" value="2048" />
+      </Profilers>
+      <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
+      <option name="SKIP_ACTIVITY_VALIDATION" value="false" />
+      <method v="2">
+        <option name="Amper.Android.Build.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d8326a1c-29f1-484f-bb55-7be82190837f" name="Changes" comment="" />
+      <created>1795092948375</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795092948375</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="play_dynamic_filters_status">
+    <option name="appIdToCheckInfo">
+      <map>
+        <entry key="com.example.mygymbroapp">
+          <value>
+            <CheckInfo lastCheckTimestamp="1796228036900" />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
