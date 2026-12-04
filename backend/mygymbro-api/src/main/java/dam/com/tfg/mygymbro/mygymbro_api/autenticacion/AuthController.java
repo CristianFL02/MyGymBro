@@ -42,9 +42,19 @@ public class AuthController {
         return service.reenviarConfirmacion(datos.email());
     }
 
-    @PostMapping("/google")
+    @PostMapping({"/google", "/google/login"})
     public AuthDtos.SesionRespuesta google(@Valid @RequestBody AuthDtos.GoogleLogin datos) {
         return service.iniciarConGoogle(datos);
+    }
+
+    @PostMapping("/google/register")
+    public AuthDtos.SesionRespuesta registrarGoogle(@Valid @RequestBody AuthDtos.GoogleRegistro datos) {
+        return service.registrarConGoogle(datos);
+    }
+
+    @PostMapping("/google/link-password")
+    public AuthDtos.SesionRespuesta vincularGooglePassword(@Valid @RequestBody AuthDtos.GoogleVinculoPassword datos) {
+        return service.vincularGoogleConPassword(datos);
     }
 
     @PostMapping("/google/link")

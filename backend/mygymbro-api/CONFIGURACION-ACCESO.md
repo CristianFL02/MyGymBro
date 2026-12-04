@@ -33,6 +33,26 @@ La API no confía en un correo o identificador escrito por el teléfono: verific
 
 Guías oficiales: [Acceso con Google en Android](https://developer.android.com/identity/sign-in/credential-manager-siwg) y [Verificación en el servidor](https://developers.google.com/identity/sign-in/android/backend-auth).
 
+## Duración de las sesiones
+
+Por defecto, cada sesión de MyGymBro caduca a los **7 días desde el login**.
+Puedes configurarlo en las variables de entorno del backend:
+
+```text
+SESSION_TTL=7d
+```
+
+También se admite el formato ISO-8601 `P7D`. La duración debe ser positiva.
+No es obligatorio añadir la variable si quieres conservar los 7 días predeterminados.
+Los cambios se aplican al crear nuevas sesiones, sin ampliar las ya existentes.
+Las sesiones antiguas que no tienen fecha de caducidad dejan de ser válidas con
+esta versión: hay que volver a iniciar sesión.
+
+La respuesta de login incluye `expiresAt`. Cuando vence, las peticiones privadas
+devuelven 401 y hay que identificarse de nuevo. El uso de la app no renueva el plazo.
+Se mantiene una única sesión activa por usuario. El backend elimina las sesiones
+caducadas cada hora mientras está ejecutándose.
+
 ## Base de datos
 
 ```text

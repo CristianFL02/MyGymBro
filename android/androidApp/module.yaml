@@ -5,6 +5,9 @@ dependencies:
   - $libs.androidx.activity.compose
   - $compose.preview
   - $compose.uiTooling
+  - $libs.androidx.credentials
+  - $libs.androidx.credentials.play.services.auth
+  - $libs.googleid
 
 settings:
   compose: enabled

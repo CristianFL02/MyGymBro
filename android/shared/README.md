@@ -1,56 +1,82 @@
 # Código compartido de MyGymBro
 
-Los módulos androidApp, iosApp, desktopApp y webApp arrancan la aplicación.
-La interfaz y el acceso a los datos comunes se implementan aquí.
+Los módulos `androidApp`, `iosApp`, `desktopApp` y `webApp` arrancan la aplicación.
+La interfaz y la lógica compartidas están en este módulo, organizadas por funcionalidad.
 
-## Organización actual
+## Organización
 
-- src/App.kt: raíz de Compose y punto de composición de las dependencias del ejemplo.
-- src/presentation/home/HomeScreen.kt: pantalla que recibe los datos que muestra.
-- src/domain/repository/GreetingRepository.kt: contrato para obtener el saludo.
-- src/data/repository/PlatformGreetingRepository.kt: implementación local del contrato.
-- src/Greeting.kt: utiliza el repositorio; permite recibir otra implementación por constructor.
-- src/Platform.kt: contrato expect de plataforma.
-- src@android, src@ios, src@jvm y src@wasmJs: implementaciones actual por plataforma.
+```text
+src/
+├── App.kt
+├── AppContainer.kt
+├── auth/
+│   ├── AuthDtos.kt
+│   ├── AuthRepository.kt
+│   ├── GoogleAuthDialogs.kt
+│   ├── LoginScreen.kt
+│   ├── LoginUiState.kt
+│   ├── LoginVM.kt
+│   ├── RegistroScreen.kt
+│   ├── RegistroUiState.kt
+│   └── RegistroVM.kt
+├── entrenamiento/
+│   └── EntrenamientoScreen.kt
+├── home/
+│   └── HomeScreen.kt
+├── nutricion/
+│   └── NutricionScreen.kt
+├── perfil/
+│   └── PerfilScreen.kt
+├── saludbienestar/
+│   └── SaludBienestarScreen.kt
+├── navigation/
+│   ├── DestinoPrincipal.kt
+│   └── MainNavigation.kt
+└── core/network/
+    ├── ApiConfig.kt
+    └── HttpClientFactory.kt
+```
 
-Los paquetes Kotlin utilizan el prefijo com.example.mygymbroapp.
-Los directorios presentation, domain y data están dentro de src, por lo que se compilan
-para todas las plataformas configuradas en module.yaml.
+Cada funcionalidad reúne sus pantallas, ViewModels, estados, repositorios y DTO.
+Por ejemplo, los futuros `EntrenamientoVM`, `EntrenamientoUiState` y
+`EntrenamientoRepository` se añadirán junto a `EntrenamientoScreen` en
+`src/entrenamiento`, con el paquete `com.example.mygymbroapp.entrenamiento`.
+Actualmente los módulos de entrenamiento, nutrición, perfil y salud/bienestar
+solo tienen pantallas iniciales.
 
-## Flujo del ejemplo
+`core/network` contiene el cliente HTTP y las direcciones comunes.
+`navigation` conecta las funcionalidades; `AppContainer` crea las dependencias.
+El registro e inicio de sesión por correo y Google pertenecen a `auth`.
 
-App → Greeting → GreetingRepository → PlatformGreetingRepository → getPlatform()
+Las pruebas de autenticación están en `test/auth` y `test@jvm/auth`, conservando
+sus conjuntos de fuentes de pruebas. Los recursos compartidos están en
+`composeResources`. La configuración de plataformas y dependencias está en
+`module.yaml`.
 
-App entrega el saludo a HomeScreen. HomeScreen controla únicamente la visibilidad
-del contenido. El ejemplo todavía no necesita un ViewModel ni operaciones asíncronas.
+La integración de Google específica de Android está en
+`androidApp/src/auth/GoogleSignIn.kt`; el código compartido recibe la función
+para obtener la identificación sin depender de las API de Android.
 
-## Siguiente paso: conexión con la API
+## Navegación y API
 
-La conexión de red está pendiente: no hay cliente HTTP, URL predeterminada,
-endpoints ni credenciales configurados.
+`App.kt` muestra login o registro antes de autenticar. Después muestra la barra
+de `MainNavigation`, con Inicio, Entreno, Dieta, Progreso y Perfil.
+Progreso abre `SaludBienestarScreen`.
 
-Al integrar el primer caso de uso real:
-1. Confirmar el contrato de la API y la URL de desarrollo accesible desde cada destino.
-2. Definir el modelo y el contrato del repositorio en domain.
-3. Implementar el cliente remoto y sus DTO en data, con operaciones asíncronas.
-4. Proporcionar la URL desde la configuración de arranque, sin duplicar los repositorios
-   en cada aplicación y sin incrustar contraseñas o tokens en el código.
-5. Conectar la pantalla mediante un ViewModel que exponga carga, resultado y error.
-
-Cada entorno puede necesitar una dirección diferente para el mismo servidor:
-localhost en un dispositivo apunta al propio dispositivo. El origen web
-también debe estar permitido por la configuración CORS del servidor.
-
-El almacenamiento seguro, los permisos y otras APIs nativas se implementarán en
-src@<plataforma> cuando el caso de uso lo requiera.
+`AppContainer` selecciona la URL de `ApiConfig` para los repositorios. El emulador
+usa `http://10.0.2.2:8080`; un móvil físico necesita una dirección accesible del
+ordenador. El HTTP de desarrollo debe estar permitido para esa dirección en
+`androidApp/res/xml/network_security_config.xml`. Para distribución se necesita HTTPS.
 
 ## Verificación en Windows
 
-Desde la raíz del proyecto:
-- .\kotlin.bat build -m androidApp
-- .\kotlin.bat build -m desktopApp
-- .\kotlin.bat build -m webApp
-- .\kotlin.bat test -m shared -p jvm
+Desde la carpeta `android`:
 
-Consultar .\kotlin.bat build --help y .\kotlin.bat test --help para filtrar plataformas.
+```powershell
+.\kotlin.bat build -m androidApp -p android
+.\kotlin.bat build -m desktopApp
+.\kotlin.bat build -m webApp
+.\kotlin.bat test -m shared -p jvm
+```
+
 Los destinos iOS requieren macOS y Xcode.

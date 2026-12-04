@@ -27,6 +27,9 @@ public class CorreoSmtp implements CorreoConfirmacion {
     @Override
     public void enviar(String destinatario, String token) {
         JavaMailSender mail = sender.getIfAvailable();
+        System.out.println("mail: " +mail);
+        System.out.println("Remitente: "+ remitente);
+        System.out.printf("Destinatario: " + destinatario);
         if (mail == null || remitente.isBlank() || !urlValida()) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                     "El envío de correos todavía no está configurado");

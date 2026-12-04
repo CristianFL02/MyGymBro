@@ -41,6 +41,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login",
                                 "/api/auth/confirm-email", "/api/auth/resend-verification", "/api/auth/google",
+                                "/api/auth/google/login", "/api/auth/google/register", "/api/auth/google/link-password",
                                 "/api/auth/verify-email").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/verify-email").permitAll()
                         .anyRequest().authenticated())
