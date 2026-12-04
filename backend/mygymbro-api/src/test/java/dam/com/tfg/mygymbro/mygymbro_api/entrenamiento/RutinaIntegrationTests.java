@@ -675,7 +675,7 @@ class RutinaIntegrationTests {
     private String login(Usuario usuario) throws Exception {
         var respuesta = mvc.perform(post("/api/auth/login").contentType("application/json")
                         .content(json.writeValueAsString(Map.of("email", usuario.getEmail(),
-                                "contrasena", "ClaveDePrueba123"))))
+                                "password", "ClaveDePrueba123"))))
                 .andExpect(status().isOk()).andReturn();
         return json.readTree(respuesta.getResponse().getContentAsString()).get("accessToken").asString();
     }

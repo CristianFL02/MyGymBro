@@ -51,7 +51,11 @@ public class GoogleTokenVerifier implements GoogleIdentityVerifier {
             }
             String nombre = jwt.getClaimAsString("name");
             if (nombre == null || nombre.isBlank()) nombre = email;
-            return new Identidad(jwt.getSubject(), email, nombre.substring(0, Math.min(100, nombre.length())));
+            String dominioAlojado = jwt.getClaimAsString("hd");
+            // email_verified por sí solo no acredita la propiedad actual de un correo externo.
+            boolean autoritativo = email.toLowerCase(java.util.Locale.ROOT).endsWith("@gmail.com")
+                    || (dominioAlojado != null && !dominioAlojado.isBlank());
+            return new Identidad(jwt.getSubject(), email, nombre.substring(0, Math.min(100, nombre.length())), autoritativo);
         } catch (JwtException | IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "La identificación de Google no es válida");
         }

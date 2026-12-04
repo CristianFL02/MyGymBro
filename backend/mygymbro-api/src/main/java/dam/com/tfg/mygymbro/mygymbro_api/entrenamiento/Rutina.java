@@ -13,7 +13,8 @@ public class Rutina {
     private int id;
     @Column(nullable = false, length = 30)
     private String nombre;
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    // Una rutina compartida puede conservarse sin propietario al eliminar su cuenta.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
     @ManyToOne(fetch = FetchType.LAZY)

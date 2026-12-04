@@ -69,6 +69,10 @@ public class Usuario {
         googleSub = sub;
     }
 
+    public String getGoogleSub() {
+        return googleSub;
+    }
+
     public Set<String> getRoles() {
         return roles.stream().map(Rol::getCodigo).collect(Collectors.toUnmodifiableSet());
     }

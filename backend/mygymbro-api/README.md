@@ -58,13 +58,13 @@ Los roles son obligatorios al crear una cuenta Google y no modifican los roles d
 
 Si el correo ya está registrado con contraseña, no se unen las cuentas automáticamente: primero iniciar sesión y llamar a /google/link con idToken. El correo de Google debe coincidir con el de la cuenta confirmada.
 
-Confirmación JSON: {"token":"<token del correo>"}. Reenvío: {"email":"ana@example.com"}. Las rutas privadas requieren Authorization: Bearer <accessToken>. expiresAt es null: la sesión no tiene caducidad automática. Google sí exige que su identificación sea válida cuando se usa para entrar; eso no caduca la sesión de MyGymBro.
+Confirmación JSON: {"token":"<token del correo>"}. Reenvío: {"email":"ana@example.com"}. Las rutas privadas requieren Authorization: Bearer <accessToken>. `expiresAt` indica el vencimiento UTC de la sesión: por defecto, 7 días desde el login. Es configurable con `SESSION_TTL=7d` y no se amplía al utilizar la app. La caducidad de la identificación de Google se comprueba por separado al entrar.
 
-Los enlaces de correo duran 24 horas, son de un solo uso y se almacenan como hash. Un nuevo envío invalida el enlace anterior. Las sesiones se almacenan también como hash y cerrar sesión revoca solamente la actual.
+Los enlaces de correo duran 24 horas, son de un solo uso y se almacenan como hash. Un nuevo envío invalida el enlace anterior. Las sesiones se almacenan también como hash: un login correcto revoca las anteriores del usuario y cerrar sesión revoca la actual. Al alcanzar `expiresAt`, la API devuelve 401 y es necesario volver a iniciar sesión; no hay renovación automática. Las sesiones antiguas sin fecha tampoco se aceptan. Una tarea elimina cada hora las sesiones caducadas y las antiguas sin fecha, con la primera ejecución una hora después del arranque; el rechazo del token caducado es inmediato y no depende de esa limpieza.
 
 ## Pruebas
 
-Ejecutar mvnw.cmd verify con Java 25 desde la carpeta de la API. Por defecto se utiliza H2 en memoria, con las migraciones reales. Se comprueban registro, BCrypt, confirmación y reenvío, errores de envío, Google, validación de firmas y sesiones sin caducidad.
+Ejecutar mvnw.cmd verify con Java 25 desde la carpeta de la API. Por defecto se utiliza H2 en memoria, con las migraciones compatibles con H2. Se comprueban registro, BCrypt, confirmación y reenvío, errores de envío, Google, validación de firmas, sesión única, caducidad y limpieza. La tarea horaria está desactivada en el perfil de pruebas; las pruebas ejecutan la limpieza explícitamente con un reloj controlado.
 
 Para repetir las pruebas de integración contra MySQL usar una base exclusiva de pruebas y las variables TEST_DB_URL, TEST_DB_USERNAME y TEST_DB_PASSWORD. Las pruebas borran usuarios, roles asignados, verificaciones y sesiones de esa base. Nunca utilizar una base con datos que se quieran conservar. La prueba de actualización de esquema usa siempre una H2 aislada.
 

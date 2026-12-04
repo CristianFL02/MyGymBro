@@ -13,7 +13,7 @@ public final class AuthDtos {
     public record Registro(
             @NotBlank @Size(max = 100) String nombre,
             @NotBlank @Email @Size(max = 254) String email,
-            @NotBlank @Size(min = 8, max = 72) String contrasena,
+            @NotBlank @Size(min = 8, max = 72) String password,
             @NotEmpty @Size(max = 2) Set<@NotBlank String> roles) {
         @Override
         public String toString() {
@@ -23,19 +23,28 @@ public final class AuthDtos {
 
     public record Login(
             @NotBlank @Email @Size(max = 254) String email,
-            @NotBlank @Size(max = 128) String contrasena) {
+            @NotBlank @Size(max = 128) String password) {
         @Override
         public String toString() {
-            return "Login[contrasena=PROTEGIDA]";
+            return "Login[password=PROTEGIDA]";
         }
     }
 
-    public record GoogleLogin(@NotBlank @Size(max = 10000) String idToken,
-                              @Size(max = 2) Set<@NotBlank String> roles) {
+    public record GoogleLogin(@NotBlank @Size(max = 10000) String idToken) {
         @Override
         public String toString() {
             return "GoogleLogin[idToken=PROTEGIDO]";
         }
+    }
+
+    public record GoogleRegistro(@NotBlank @Size(max = 10000) String idToken,
+                                 @NotEmpty @Size(max = 2) Set<@NotBlank String> roles) {
+        @Override public String toString() { return "GoogleRegistro[idToken=PROTEGIDO]"; }
+    }
+
+    public record GoogleVinculoPassword(@NotBlank @Size(max = 10000) String idToken,
+                                       @NotBlank @Size(max = 128) String password) {
+        @Override public String toString() { return "GoogleVinculoPassword[credenciales=PROTEGIDAS]"; }
     }
 
     public record GoogleVinculo(@NotBlank @Size(max = 10000) String idToken) {

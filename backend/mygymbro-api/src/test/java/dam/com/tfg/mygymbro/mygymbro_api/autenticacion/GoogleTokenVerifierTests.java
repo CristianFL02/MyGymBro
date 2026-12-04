@@ -28,6 +28,16 @@ class GoogleTokenVerifierTests {
         var identidad = verifier.verificar(firmar(claims().build(), clave));
         assertThat(identidad.sub()).isEqualTo("google-123");
         assertThat(identidad.email()).isEqualTo("ana@gmail.com");
+        assertThat(identidad.correoAutoritativo()).isTrue();
+    }
+
+    @Test void distingueWorkspaceYCorreoExternoAunqueEsteVerificado() throws Exception {
+        var externo = claims().claim("email", "ana@example.com");
+        assertThat(verifier.verificar(firmar(externo.build(), clave)).correoAutoritativo()).isFalse();
+        assertThat(verifier.verificar(firmar(externo.claim("hd", "").build(), clave)).correoAutoritativo()).isFalse();
+        assertThat(verifier.verificar(firmar(externo.claim("hd", "example.com").build(), clave)).correoAutoritativo()).isTrue();
+        assertThatThrownBy(() -> verifier.verificar(firmar(externo.claim("email_verified", false).build(), clave)))
+                .isInstanceOf(ResponseStatusException.class);
     }
 
     @Test void rechazaAudienciaEmisorCaducidadYCorreoSinVerificar() throws Exception {
